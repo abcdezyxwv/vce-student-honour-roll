@@ -178,7 +178,18 @@ async function home(year: number) {
   });
   app.querySelector("#home-search")!.addEventListener("submit", (e) => {
     e.preventDefault();
-    location.hash = `#/${year}/students?q=${encodeURIComponent(q.value.trim())}`;
+    const text = q.value.trim();
+    const anyStudent = y.searchKeys.some((k) => matches(k, text));
+    const find = (list: string[]) => (anyStudent ? [] : list.flatMap((s, i) => (matches(normalise(s), text) ? [i] : [])));
+    const schools = find(y.raw.schools);
+    const studies = find(y.raw.studies);
+    const enc = encodeURIComponent(text);
+    location.hash =
+      schools.length === 1 ? `#/${year}/school/${schools[0]}`
+      : schools.length > 1 ? `#/${year}/schools?q=${enc}`
+      : studies.length === 1 ? `#/${year}/subject/${studies[0]}`
+      : studies.length > 1 ? `#/${year}/subjects`
+      : `#/${year}/students?q=${enc}`;
   });
 }
 
@@ -237,8 +248,8 @@ async function students(year: number, params: URLSearchParams) {
     for (const e of current) grouped.set(e.student, [...(grouped.get(e.student) ?? []), e]);
     let ids = [...grouped.keys()];
     if (f.sort === "count") {
-      const sum = (i: number) => y.byStudent[i].reduce((a, e) => a + e.score, 0);
-      ids.sort((a, b) => y.byStudent[b].length - y.byStudent[a].length || sum(b) - sum(a));
+      const sum = (i: number) => grouped.get(i)!.reduce((a, e) => a + e.score, 0);
+      ids.sort((a, b) => grouped.get(b)!.length - grouped.get(a)!.length || sum(b) - sum(a));
     } else ids.sort((a, b) => a - b);
     app.querySelector("#count")!.textContent = `${fmt(ids.length)} students · ${fmt(current.length)} study scores`;
     pagedTable(
@@ -246,7 +257,8 @@ async function students(year: number, params: URLSearchParams) {
       "<tr><th>Student</th><th>School</th><th>Study scores</th></tr>",
       ids.map((i) => {
         const list = study >= 0 || min > 40 || school >= 0 ? grouped.get(i)! : y.byStudent[i];
-        return `<tr><td class="name">${studentLink(y, i)}</td><td>${schoolLink(y, y.schoolOf[i])}</td><td><div class="chips">${list
+        const sch = list === y.byStudent[i] ? y.schoolOf[i] : list[0].school;
+        return `<tr><td class="name">${studentLink(y, i)}</td><td>${schoolLink(y, sch)}</td><td><div class="chips">${list
           .map((e) => `<span class="chip">${esc(y.raw.studies[e.study])} ${scoreBadge(e.score)}</span>`)
           .join("")}</div></td></tr>`;
       }),
@@ -350,12 +362,12 @@ async function schools(year: number, params: URLSearchParams) {
         <td class="num">${val(s.ss?.[5] ?? null, "%")}</td><td class="num">${val(s.ss?.[3] ?? null)}</td></tr>`,
       ),
     );
-    res.querySelectorAll<HTMLElement>("th.sortable").forEach((th) =>
-      th.addEventListener("click", () => {
-        sort = th.dataset.k as SortKey;
-        draw();
-      }),
-    );
+    res.onclick = (ev) => {
+      const th = (ev.target as HTMLElement).closest<HTMLElement>("th.sortable");
+      if (!th) return;
+      sort = th.dataset.k as SortKey;
+      draw();
+    };
   };
   q.addEventListener("input", draw);
   app.querySelector("#csv")!.addEventListener("click", () =>
@@ -557,12 +569,12 @@ async function rankings(year: string, params: URLSearchParams) {
           <td class="num">${val(r[3])}</td><td class="num">${val(r[4])}</td><td class="num">${val(r[5], "%")}</td><td class="num">${val(r[6], "%")}</td><td class="num">${val(r[7], "%")}</td></tr>`;
       }),
     );
-    res.querySelectorAll<HTMLElement>("th.sortable").forEach((th) =>
-      th.addEventListener("click", () => {
-        sort = th.dataset.k!;
-        draw();
-      }),
-    );
+    res.onclick = (ev) => {
+      const th = (ev.target as HTMLElement).closest<HTMLElement>("th.sortable");
+      if (!th) return;
+      sort = th.dataset.k!;
+      draw();
+    };
   };
   q.addEventListener("input", draw);
   small.addEventListener("change", draw);
