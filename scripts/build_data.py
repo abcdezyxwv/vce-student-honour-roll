@@ -105,13 +105,15 @@ def match_school(name, sscai):
 
     suffix = norm(name.rsplit(",", 1)[1]) if "," in name else ""
 
-    def by_locality(cands):
+    def by_locality(cands, strict=False):
         hit = [i for i in cands if suffix and norm(sscai[i][1]) == suffix]
         hit = hit or [i for i in cands if sscai[i][1] and re.search(rf"\b{norm(sscai[i][1])}\b", name_n)]
-        return hit or cands
+        return hit if hit or strict else cands
 
     for key in (full, base):
-        cands = by_locality([i for i, r in enumerate(sscai) if norm(r[0]) == key])
+        # A name only matched after dropping its campus qualifier must also agree on locality.
+        strict = key == base and base != full and bool(suffix)
+        cands = by_locality([i for i, r in enumerate(sscai) if norm(r[0]) == key], strict)
         if len(cands) == 1:
             return cands[0]
         if len(cands) > 1:
