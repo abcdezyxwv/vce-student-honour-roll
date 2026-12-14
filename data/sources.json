@@ -1,0 +1,21 @@
+{
+  "honourRoll": {
+    "2026": {
+      "page": "https://www.vcaa.vic.edu.au/news-and-events/latest-news/celebrating-class-2026",
+      "byStudent": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-12/High_achievers_by_student_VCAA_08122026_Comms_02.xlsx",
+      "byStudy": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-12/High_achievers_by_study_VCAA_08122026_Comms-02.xlsx"
+    },
+    "2025": {
+      "page": "https://www.vcaa.vic.edu.au/news-and-events/latest-news/celebrating-class-2025",
+      "byStudent": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-02/2025StudentData.xlsx",
+      "byStudy": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-02/2025StudyData.xlsx"
+    }
+  },
+  "sscai": {
+    "page": "https://www.vcaa.vic.edu.au/administration/school-administration/performance-senior-secondary/senior-secondary-completion-and-achievement-information",
+    "2026": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-12/2026_Senior_Secondary_Completion_Achievement_Information_Comms_02.xlsx",
+    "2025": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-12/2025-SeniorSecondaryCompletionandAchievementInformation.xlsx",
+    "2024": "https://www.vcaa.vic.edu.au/sites/default/files/Documents/statistics/2024/2024SeniorSecondaryCompletionAndAchievementInformation.xlsx",
+    "2023": "https://www.vcaa.vic.edu.au/sites/default/files/Documents/statistics/2023/2023SeniorSecondaryCompletionAndAchievementInformation.xlsx"
+  }
+}
