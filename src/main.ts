@@ -188,7 +188,7 @@ async function home(year: number) {
       schools.length === 1 ? `#/${year}/school/${schools[0]}`
       : schools.length > 1 ? `#/${year}/schools?q=${enc}`
       : studies.length === 1 ? `#/${year}/subject/${studies[0]}`
-      : studies.length > 1 ? `#/${year}/subjects`
+      : studies.length > 1 ? `#/${year}/subjects?q=${enc}`
       : `#/${year}/students?q=${enc}`;
   });
 }
@@ -437,12 +437,12 @@ async function school(year: number, i: number) {
   app.querySelector("#csv")!.addEventListener("click", () => downloadCsv(`${name}-${year}.csv`, entriesCsv(y, list)));
 }
 
-async function subjects(year: number) {
+async function subjects(year: number, params: URLSearchParams) {
   const y = await loadYear(year);
   const withheld = (s: number) => Object.values(y.raw.withheld[s] ?? {}).reduce((a, n) => a + n, 0);
   const rows = y.raw.studies.map((name, s) => ({ s, name, n: y.byStudy[s].length, w: withheld(s), f: y.byStudy[s].filter((e) => e.score === 50).length + (y.raw.withheld[s]?.[50] ?? 0) }));
   app.innerHTML = `<h1>${year} subjects</h1>
-    <div class="filters"><input id="q" type="search" placeholder="Filter subjects" /></div><div id="results"></div>`;
+    <div class="filters"><input id="q" type="search" placeholder="Filter subjects" value="${esc(params.get("q") ?? "")}" /></div><div id="results"></div>`;
   const q = app.querySelector<HTMLInputElement>("#q")!;
   const draw = () =>
     pagedTable(
@@ -633,7 +633,7 @@ async function render() {
     else if (page === "student") await student(year, id);
     else if (page === "schools") await schools(year, params);
     else if (page === "school") await school(year, id);
-    else if (page === "subjects") await subjects(year);
+    else if (page === "subjects") await subjects(year, params);
     else if (page === "subject") await subject(year, id);
     else if (page === "perfect") await perfect(year);
     else notFound();
