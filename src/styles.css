@@ -60,6 +60,7 @@ button.more { display: block; margin: 16px auto; background: #fff; color: var(--
 .stat span { color: var(--muted); font-size: 0.9rem; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.grid2 > * { min-width: 0; }
 .grid2.wide-left { grid-template-columns: 2fr 1fr; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-top: 1.25rem; }
 .card > :first-child { margin-top: 0; }
@@ -105,7 +106,7 @@ th.num { white-space: normal; }
 .bar { display: flex; flex-direction: column; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; min-width: 56px; }
 .bar span { font-size: 0.8rem; color: var(--muted); }
 .bar:hover { text-decoration: none; border-color: var(--accent); }
-.score-group { margin-bottom: 1rem; }
+.score-group { margin-bottom: 1rem; scroll-margin-top: 72px; }
 .score-group table { table-layout: fixed; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); border-collapse: separate; border-spacing: 0; }
 
 @media (max-width: 760px) {
